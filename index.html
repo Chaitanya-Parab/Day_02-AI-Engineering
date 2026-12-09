@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A calm, minimal weather dashboard with current conditions and a five-day forecast."
+    />
+    <title>Weather — Your daily forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="sky-decoration" aria-hidden="true">
+      <div class="sun-art"><span></span></div>
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+      <div class="cloud cloud-three"></div>
+      <div class="horizon"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weather home">
+        <span class="brand-icon" aria-hidden="true">🌤️</span>
+        <span>Weather</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <span class="theme-option theme-sun" aria-hidden="true">☀</span>
+          <span class="theme-option theme-moon" aria-hidden="true">☾</span>
+          <span class="toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="search-section" aria-label="Search for a city">
+        <div class="hero-weather" aria-hidden="true">
+          <span class="hero-sun">☀</span>
+          <span class="hero-cloud">☁</span>
+        </div>
+        <form class="search-form" id="search-form">
+          <label class="sr-only" for="city-input">City or location</label>
+          <svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z" />
+            <circle cx="12" cy="10" r="2.3" />
+          </svg>
+          <input
+            id="city-input"
+            name="city"
+            type="search"
+            placeholder="Enter city name..."
+            autocomplete="off"
+            required
+          />
+          <button class="search-button" type="submit" aria-label="Search weather">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.3" />
+              <path d="m16 16 4.2 4.2" />
+            </svg>
+          </button>
+        </form>
+        <p class="status-message" id="status-message" role="status" aria-live="polite">
+          Set your WeatherAPI key, then search for a city.
+        </p>
+      </section>
+
+      <section class="current-card glass-card" id="current-card" aria-label="Current weather" hidden>
+        <div class="current-condition">
+          <div class="weather-symbol current-symbol" id="current-symbol" aria-hidden="true">☀️</div>
+          <div>
+            <p class="eyebrow" id="current-date">Current weather</p>
+            <h1 id="condition-text">--</h1>
+            <p class="location-name" id="location-name">--</p>
+          </div>
+        </div>
+        <div class="temperature-block">
+          <p class="temperature"><span id="temperature">--</span><sup>°</sup></p>
+          <p class="temperature-caption">Feels like <span id="feels-like">--</span>°C</p>
+        </div>
+      </section>
+
+      <section class="metrics-grid" id="metrics-grid" aria-label="Weather details" hidden>
+        <article class="metric-card glass-card">
+          <span class="metric-icon drop-icon" aria-hidden="true">◈</span>
+          <p class="metric-label">Humidity</p>
+          <p class="metric-value"><span id="humidity">--</span><small>%</small></p>
+        </article>
+        <article class="metric-card glass-card">
+          <span class="metric-icon wind-icon" aria-hidden="true">≋</span>
+          <p class="metric-label">Wind</p>
+          <p class="metric-value"><span id="wind">--</span><small> km/h</small></p>
+        </article>
+        <article class="metric-card glass-card">
+          <span class="metric-icon uv-icon" aria-hidden="true">☼</span>
+          <p class="metric-label">UV index</p>
+          <p class="metric-value" id="uv">--</p>
+        </article>
+        <article class="metric-card glass-card">
+          <span class="metric-icon visibility-icon" aria-hidden="true">◉</span>
+          <p class="metric-label">Visibility</p>
+          <p class="metric-value"><span id="visibility">--</span><small> km</small></p>
+        </article>
+      </section>
+
+      <section class="forecast-card glass-card" id="forecast-card" aria-label="Five-day forecast" hidden>
+        <div class="forecast-heading">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="16" rx="2" />
+              <path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h.1M12 13h.1M16 13h.1M8 17h.1M12 17h.1" />
+            </svg>
+            5-Day Forecast
+          </h2>
+          <p class="forecast-location" id="forecast-location"></p>
+        </div>
+        <div class="forecast-list" id="forecast-list"></div>
+      </section>
+
+      <footer class="footer-note">Weather for wherever the day takes you.</footer>
+    </main>
+  </body>
+</html>
